@@ -9,17 +9,23 @@
  */
 
 module.exports.policies = {
+  // Mặc định cấm tất cả
+  '*': false,
 
-  '*': 'is-logged-in',
+  // AuthController: cho phép đăng ký / login
+  AuthController: {
+    login: true,
+    signup: true,
+  },
 
-  // Bypass the `is-logged-in` policy for:
-  'entrance/*': true,
-  'account/logout': true,
-  'view-homepage-or-redirect': true,
-  'view-faq': true,
-  'view-contact': true,
-  'legal/view-terms': true,
-  'legal/view-privacy': true,
-  'deliver-contact-form-message': true,
+  // Ví dụ: UserController chỉ superadmin mới truy cập
+  UserController: {
+    '*': 'isSuperAdmin'
+  },
 
+  // Ví dụ: CustomerController cho cả admin và superadmin
+  CustomerController: {
+    '*': 'isAdmin'
+  }
 };
+

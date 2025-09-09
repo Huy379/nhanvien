@@ -11,12 +11,7 @@ module.exports = {
     //  ╔═╗╦═╗╦╔╦╗╦╔╦╗╦╦  ╦╔═╗╔═╗
     //  ╠═╝╠╦╝║║║║║ ║ ║╚╗╔╝║╣ ╚═╗
     //  ╩  ╩╚═╩╩ ╩╩ ╩ ╩ ╚╝ ╚═╝╚═╝
-    email: {
-      type: 'string',
-      required: true,
-      unique: true,
-      isEmail: true,
-    },
+
     emailAddress: {
       type: 'string',
       required: true,
@@ -44,9 +39,7 @@ email status until they click the link in the confirmation email.`
       isEmail: true,
       description: 'A still-unconfirmed email address that this user wants to change to (if relevant).'
     },
-    customToJASON: function() {
-      return _.omit(this, ['password']);
-    },
+
     password: {
       type: 'string',
       required: true,
@@ -63,11 +56,9 @@ email status until they click the link in the confirmation email.`
       example: 'Mary Sue van der McHenst'
     },
 
-    role: {
-      type: 'string',
-      isIn: ['superAdmin', 'admin'],
-      defaultsTo: 'admin',
-      description: 'Phân quyền: superAdmin có toàn quyền, admin có quyền hạn chế hơn',
+    isSuperAdmin: {
+      type: 'boolean',
+      description: 'Whether this user is a "super admin" with extra permissions, etc.',
       extendedDescription:
 `Super admins might have extra permissions, see a different default home page when they log in,
 or even have a completely different feature set from normal users.  In this app, the \`isSuperAdmin\`
